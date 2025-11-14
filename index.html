@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Intern Management & Productivity Portal</title>
+
+  <style>
+    /* ===== RESET ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #0a192f, #1e2a47);
+      color: #f1f1f1;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    /* ===== HEADER ===== */
+    .landing-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(10, 25, 47, 0.8);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      animation: slideDown 1s ease;
+    }
+
+    @keyframes slideDown {
+      from { transform: translateY(-100%); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .landing-header .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 0;
+    }
+
+    .logo-lg {
+      height: 55px;
+      filter: drop-shadow(0 0 6px rgba(255,255,255,0.3));
+      animation: fadeIn 1.5s ease;
+    }
+
+    .top-links a {
+      margin-left: 1rem;
+    }
+
+    /* ===== BUTTONS ===== */
+    .btn {
+      padding: 0.6rem 1.3rem;
+      border-radius: 25px;
+      background: #64ffda;
+      color: #0a192f;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      display: inline-block;
+    }
+
+    .btn:hover {
+      background: #52dcb8;
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(100,255,218,0.3);
+    }
+
+    .btn.ghost {
+      background: transparent;
+      border: 2px solid #64ffda;
+      color: #64ffda;
+    }
+
+    .btn.ghost:hover {
+      background: rgba(100,255,218,0.1);
+      transform: translateY(-3px);
+    }
+
+    .btn.large {
+      font-size: 1rem;
+      padding: 0.9rem 1.8rem;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      text-align: center;
+      justify-content: center;
+      flex-direction: column;
+      background: radial-gradient(circle at top left, rgba(100,255,218,0.1), transparent 60%),
+                  radial-gradient(circle at bottom right, rgba(100,255,218,0.1), transparent 60%);
+      margin-top: 80px;
+      padding: 3rem 1rem;
+      animation: fadeUp 1.3s ease;
+    }
+
+    .hero h1 {
+      font-size: 2.8rem;
+      color: #64ffda;
+      letter-spacing: 1px;
+      margin-bottom: 1rem;
+      animation: glowText 2.5s ease-in-out infinite alternate;
+    }
+
+    @keyframes glowText {
+      from { text-shadow: 0 0 10px #64ffda; }
+      to { text-shadow: 0 0 25px #64ffda; }
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      max-width: 600px;
+      color: #ccd6f6;
+      margin-bottom: 2rem;
+      line-height: 1.6;
+    }
+
+    .hero-cta a {
+      margin: 0 0.5rem;
+    }
+
+    /* ===== FEATURES ===== */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      padding: 5rem 1rem;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      padding: 2rem;
+      text-align: center;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      backdrop-filter: blur(8px);
+      cursor: pointer;
+      animation: fadeIn 1.2s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card:hover {
+      transform: translateY(-10px) scale(1.03);
+      box-shadow: 0 10px 25px rgba(100,255,218,0.2);
+    }
+
+    .card h3 {
+      color: #64ffda;
+      font-size: 1.4rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .card p {
+      color: #ccd6f6;
+      line-height: 1.6;
+      font-size: 1rem;
+    }
+
+    /* ===== FOOTER ===== */
+    .footer-glass {
+      background: rgba(10, 25, 47, 0.8);
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding: 1rem 0;
+      text-align: center;
+      font-size: 0.9rem;
+      color: #8892b0;
+      backdrop-filter: blur(6px);
+      animation: fadeUp 1.5s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== MEDIA QUERIES ===== */
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+      .hero p {
+        font-size: 1rem;
+      }
+      .btn.large {
+        font-size: 0.9rem;
+        padding: 0.7rem 1.5rem;
+      }
+      .logo-lg {
+        height: 45px;
+      }
+    }
+  </style>
+</head>
+
+<body class="landing-body">
+  <header class="landing-header">
+    <div class="container">
+      <img src="/intern_portal/assets/logo.png" alt="logo" class="logo-lg"/>
+      <nav class="top-links">
+        <a href="/intern_portal/auth/login.php" class="btn">Login</a>
+        <a href="/intern_portal/auth/register.php" class="btn ghost">Register</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero glass-card">
+    <div class="container">
+      <h1>Intern Management & Productivity Portal</h1>
+      <p>Assign tasks, track daily logs, and evaluate performance — simple, clean and responsive.</p>
+      <div class="hero-cta">
+        <a href="/intern_portal/auth/register.php" class="btn large">Get Started</a>
+        <a href="/intern_portal/auth/login.php" class="btn ghost large">I already have an account</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="features container">
+    <div class="card">
+      <h3>Task Management</h3>
+      <p>Create, assign and monitor tasks with deadlines.</p>
+    </div>
+    <div class="card">
+      <h3>Daily Logs</h3>
+      <p>Interns report daily progress — managers review and score performance.</p>
+    </div>
+    <div class="card">
+      <h3>Reports</h3>
+      <p>Admin dashboard shows progress summaries and reports.</p>
+    </div>
+  </section>
+
+  <footer class="footer-glass">
+    <div class="container">
+      <p>© <span id="year"></span> Intern Portal</p>
+    </div>
+  </footer>
+
+<script>
+document.getElementById('year').innerText = new Date().getFullYear();
+</script>
+</body>
+</html>
